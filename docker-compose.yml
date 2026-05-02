@@ -1,0 +1,56 @@
+# 毒舌研究所 docker-compose 配置
+version: '3.8'
+
+services:
+  # 毒舌研究所应用
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dushu_app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-dushu-production-secret-key-change-in-production}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_API_URL=${DEEPSEEK_API_URL:-https://api.deepseek.com/v1/chat/completions}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+      - HOST=0.0.0.0
+      - PORT=5000
+      - DEBUG=False
+    volumes:
+      # 持久化数据库
+      - ./data:/app/data
+      - ./dushu.db:/app/dushu.db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - dushu_network
+
+  # Nginx反向代理（可选，生产环境推荐使用）
+  nginx:
+    image: nginx:alpine
+    container_name: dushu_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+    networks:
+      - dushu_network
+    profiles:
+      - with-nginx
+
+networks:
+  dushu_network:
+    driver: bridge

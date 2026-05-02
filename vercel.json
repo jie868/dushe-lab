@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "buildCommand": null,
+  "installCommand": "pip install -r requirements.txt",
+  "framework": null,
+  "outputDirectory": "static",
+  "routes": [
+    {
+      "src": "/api/health",
+      "dest": "/api/health.py"
+    },
+    {
+      "src": "/api/stats",
+      "dest": "/api/stats.py"
+    },
+    {
+      "src": "/api/user",
+      "dest": "/api/user.py"
+    },
+    {
+      "src": "/api/analyze",
+      "dest": "/api/analyze.py"
+    },
+    {
+      "src": "/api/ex-trial",
+      "dest": "/api/ex_trial.py"
+    },
+    {
+      "src": "/api/wake-up",
+      "dest": "/api/wake_up.py"
+    },
+    {
+      "src": "/api/workplace-translate",
+      "dest": "/api/workplace_translate.py"
+    },
+    {
+      "src": "/api/argument",
+      "dest": "/api/argument.py"
+    },
+    {
+      "src": "/api/share",
+      "dest": "/api/share.py"
+    },
+    {
+      "src": "/api/v1/(.*)",
+      "dest": "/api/v1/$1.py"
+    },
+    {
+      "src": "/css/(.*)",
+      "dest": "/static/css/$1"
+    },
+    {
+      "src": "/js/(.*)",
+      "dest": "/static/js/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/static/$1"
+    }
+  ],
+  "env": {
+    "FLASK_ENV": "production"
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, X-Openid, X-API-Key"
+        }
+      ]
+    }
+  ]
+}

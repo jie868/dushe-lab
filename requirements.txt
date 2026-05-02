@@ -1,0 +1,7 @@
+flask>=2.3.0
+requests>=2.31.0
+gunicorn>=21.2.0
+pycryptodome>=3.18.0
+
+# Vercel Python Runtime 依赖
+# 这些会在部署时自动安装，不需要显式添加到 requirements.txt

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta name="description" content="毒舌研究所 - 输入文字，AI用毒舌方式给你真相。聊天记录鉴定、前任审判、骂醒热线、职场翻译、吵架模拟，5合1工具">
+    <title>毒舌研究所 - 输入文字，还你真相</title>
+    
+    <!-- 样式 -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- 微信分享配置 -->
+    <script>
+        window.onload = function() {
+            if (typeof WeixinJSBridge !== 'undefined') {
+                WeixinJSBridge.call('hideOptionMenu');
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- ============ 首页 ============ -->
+    <div id="home-page" class="page active">
+        <header class="header">
+            <h1 class="logo">毒舌研究所</h1>
+            <p class="tagline">输入文字，还你真相</p>
+        </header>
+        
+        <!-- 工具卡片 -->
+        <div class="tools-grid">
+            <!-- 聊天记录鉴定师 -->
+            <div class="tool-card" data-tool="chat">
+                <div class="tool-icon">💬</div>
+                <h3 class="tool-name">聊天记录鉴定师</h3>
+                <p class="tool-desc">粘贴聊天记录，一眼看穿套路</p>
+            </div>
+            
+            <!-- 前任审判官 -->
+            <div class="tool-card" data-tool="ex">
+                <div class="tool-icon">⚖️</div>
+                <h3 class="tool-name">前任审判官</h3>
+                <p class="tool-desc">让渣前任接受正义审判</p>
+            </div>
+            
+            <!-- 骂醒热线 -->
+            <div class="tool-card" data-tool="wake">
+                <div class="tool-icon">⚡</div>
+                <h3 class="tool-name">骂醒热线</h3>
+                <p class="tool-desc">专治嘴硬和执迷不悟</p>
+            </div>
+            
+            <!-- 职场话术翻译器 -->
+            <div class="tool-card" data-tool="work">
+                <div class="tool-icon">💼</div>
+                <h3 class="tool-name">职场话术翻译器</h3>
+                <p class="tool-desc">秒懂职场潜台词</p>
+            </div>
+            
+            <!-- 吵架模拟器 -->
+            <div class="tool-card" data-tool="argue">
+                <div class="tool-icon">🔥</div>
+                <h3 class="tool-name">吵架模拟器</h3>
+                <p class="tool-desc">吵架没输过的秘密</p>
+            </div>
+        </div>
+        
+        <!-- 统计 -->
+        <div class="stats-bar">
+            已毒舌 <span class="stats-number">12,888</span> 人
+        </div>
+    </div>
+    
+    <!-- ============ 工具页面 ============ -->
+    <div id="tool-page" class="page" style="--tool-color: #ff3366;">
+        <!-- 顶部导航 -->
+        <header class="tool-header">
+            <h1 class="tool-title">聊天记录鉴定师</h1>
+            <p class="tool-subtitle">粘贴聊天记录，一眼看穿对方套路</p>
+        </header>
+        
+        <!-- 工具切换标签 -->
+        <div class="tool-tabs">
+            <button class="tool-tab active" data-tool="chat">💬 鉴定师</button>
+            <button class="tool-tab" data-tool="ex">⚖️ 审判官</button>
+            <button class="tool-tab" data-tool="wake">⚡ 骂醒</button>
+            <button class="tool-tab" data-tool="work">💼 翻译</button>
+            <button class="tool-tab" data-tool="argue">🔥 吵架</button>
+        </div>
+        
+        <!-- ============ 聊天记录鉴定师表单 ============ -->
+        <div class="tool-form" id="form-chat">
+            <div class="form-group">
+                <label class="form-label">选择关系类型</label>
+                <select class="form-select" id="relationship">
+                    <option value="朋友">朋友</option>
+                    <option value="暧昧">暧昧中</option>
+                    <option value="恋爱">恋爱中</option>
+                    <option value="已婚">已婚</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">粘贴聊天记录</label>
+                <textarea class="form-textarea" id="chat-content" placeholder="把聊天记录粘贴进来，可以是你的也可以是对方的&#10;&#10;示例格式：&#10;对方：在干嘛？&#10;我：在上班&#10;对方：哦&#10;对方：晚上吃了吗"></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block submit-btn">开始鉴定</button>
+        </div>
+        
+        <!-- ============ 前任审判官表单 ============ -->
+        <div class="tool-form" id="form-ex" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">选择审判风格</label>
+                <div class="option-group">
+                    <button class="option-btn" data-style="mild">温和审判</button>
+                    <button class="option-btn active" data-style="normal">标准审判</button>
+                    <button class="option-btn" data-style="harsh">严酷审判</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">描述前任的"罪行"</label>
+                <textarea class="form-textarea" id="ex-content" placeholder="把前任的奇葩行为都写下来，让我来审判TA！&#10;&#10;比如：&#10;- 冷暴力三天不回消息&#10;- 承诺买房从来没兑现&#10;- 出差时朋友圈发和别的女生的合照"></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block submit-btn">开庭审判</button>
+        </div>
+        
+        <!-- ============ 骂醒热线表单 ============ -->
+        <div class="tool-form" id="form-wake" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">选择骂醒等级</label>
+                <div class="option-group">
+                    <button class="option-btn" data-level="gentle">温柔骂</button>
+                    <button class="option-btn active" data-level="normal">毒舌骂</button>
+                    <button class="option-btn" data-level="extreme">极限骂</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">描述你的情况</label>
+                <textarea class="form-textarea" id="wake-content" placeholder="说出来，让毒舌骂醒你&#10;&#10;比如：&#10;- 放不下前任，不知道该不该挽回&#10;- 明知道对方是渣男却离不开&#10;- 工作不喜欢但不敢辞职"></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block submit-btn">开始骂醒</button>
+        </div>
+        
+        <!-- ============ 职场话术翻译器表单 ============ -->
+        <div class="tool-form" id="form-work" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">翻译模式</label>
+                <div class="option-group">
+                    <button class="option-btn active" data-mode="forward">正向翻译</button>
+                    <button class="option-btn" data-mode="backward">反向翻译</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="work-label">输入对方的话</label>
+                <textarea class="form-textarea" id="work-content" placeholder="正向模式：输入领导/同事的话，翻译真实含义&#10;反向模式：输入你想说的话，翻译成职场体&#10;&#10;示例（正向）：&#10;"原则上可以"&#10;"这事回头再说"&#10;&#10;示例（反向）：&#10;"我想辞职""></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block submit-btn">开始翻译</button>
+        </div>
+        
+        <!-- ============ 吵架模拟器表单 ============ -->
+        <div class="tool-form" id="form-argue" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">选择反击风格</label>
+                <div class="option-group">
+                    <button class="option-btn" data-style="gentleman">绅士反击</button>
+                    <button class="option-btn active" data-style="toxic">毒舌反击</button>
+                    <button class="option-btn" data-style="yin">阴阳反击</button>
+                    <button class="option-btn" data-style="overwhelm">碾压反击</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">输入对方说的话</label>
+                <textarea class="form-textarea" id="argue-content" placeholder="输入对方说的让你不爽的话，我帮你生成反击话术&#10;&#10;示例：&#10;"你不就是运气好点吗"&#10;"这点小事都做不好"&#10;"你以为你是谁啊""></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block submit-btn">生成反击</button>
+        </div>
+        
+        <!-- 结果区域 -->
+        <div class="result-section">
+            <div class="result-card">
+                <div class="result-header">
+                    <span class="result-icon">✨</span>
+                    <span class="result-title">鉴定结果</span>
+                </div>
+                <div class="result-content"></div>
+            </div>
+            
+            <!-- 分享区域 -->
+            <div class="share-section">
+                <p class="share-title">觉得扎心？分享给朋友一起看</p>
+                <div class="share-btns">
+                    <button class="share-btn" data-platform="wechat" title="微信">💚</button>
+                    <button class="share-btn" data-platform="weibo" title="微博">📮</button>
+                    <button class="share-btn" data-platform="qq" title="QQ">💬</button>
+                    <button class="share-btn" data-platform="copy" title="复制">📋</button>
+                    <button class="share-btn" data-platform="save" title="保存图片">🖼️</button>
+                </div>
+            </div>
+            
+            <!-- 切换工具提示 -->
+            <div class="switch-tool-hint">
+                <p>换个工具试试？</p>
+                <div class="switch-tools">
+                    <button class="switch-tool-btn" data-tool="chat">💬 聊天鉴定</button>
+                    <button class="switch-tool-btn" data-tool="ex">⚖️ 前任审判</button>
+                    <button class="switch-tool-btn" data-tool="wake">⚡ 骂醒热线</button>
+                    <button class="switch-tool-btn" data-tool="work">💼 职场翻译</button>
+                    <button class="switch-tool-btn" data-tool="argue">🔥 吵架模拟</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ============ 底部栏 ============ -->
+    <div class="bottom-bar hidden">
+        <div class="uses-info">
+            剩余 <span class="uses-count">3</span> 次免费
+            <span class="price-hint">｜1.9元/次 或 9.9元/月</span>
+        </div>
+        <button class="nav-btn back-home">返回首页</button>
+    </div>
+    
+    <!-- ============ 加载遮罩 ============ -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">毒舌AI正在分析中...</p>
+    </div>
+    
+    <!-- 脚本 -->
+    <script src="/js/app.js"></script>
+    
+    <!-- 工具表单切换脚本 -->
+    <script>
+        // 监听工具切换，更新表单显示
+        document.querySelectorAll('.tool-tab, .switch-tool-btn').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tool = this.dataset.tool;
+                switchToolForm(tool);
+            });
+        });
+        
+        // 监听路由变化
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.replace('#', '') || 'chat';
+            switchToolForm(hash);
+        });
+        
+        function switchToolForm(tool) {
+            // 隐藏所有表单
+            document.querySelectorAll('.tool-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // 显示对应表单
+            const formMap = {
+                'chat': 'form-chat',
+                'ex': 'form-ex',
+                'wake': 'form-wake',
+                'work': 'form-work',
+                'argue': 'form-argue'
+            };
+            
+            const formId = formMap[tool];
+            if (formId) {
+                document.getElementById(formId).style.display = 'block';
+            }
+            
+            // 更新标签激活状态
+            document.querySelectorAll('.tool-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tool === tool);
+            });
+            
+            // 更新切换工具按钮激活状态
+            document.querySelectorAll('.switch-tool-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tool === tool);
+            });
+            
+            // 更新结果区域图标和标题
+            const config = {
+                chat: { icon: '💬', title: '鉴定结果' },
+                ex: { icon: '⚖️', title: '判决书' },
+                wake: { icon: '⚡', title: '骂醒内容' },
+                work: { icon: '💼', title: '翻译结果' },
+                argue: { icon: '🔥', title: '反击话术' }
+            };
+            
+            const cfg = config[tool] || { icon: '✨', title: '结果' };
+            const resultIcon = document.querySelector('.result-icon');
+            const resultTitle = document.querySelector('.result-title');
+            if (resultIcon) resultIcon.textContent = cfg.icon;
+            if (resultTitle) resultTitle.textContent = cfg.title;
+            
+            // 隐藏结果
+            document.querySelector('.result-section')?.classList.remove('show');
+        }
+        
+        // 职场翻译器模式切换
+        document.querySelectorAll('#form-work .option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const mode = this.dataset.mode;
+                const label = document.getElementById('work-label');
+                const textarea = document.getElementById('work-content');
+                
+                if (mode === 'forward') {
+                    label.textContent = '输入对方的话';
+                    textarea.placeholder = '正向模式：输入领导/同事的话，翻译真实含义\n\n示例：\n"原则上可以"\n"这事回头再说"\n"你很有想法"';
+                } else {
+                    label.textContent = '输入你想说的话';
+                    textarea.placeholder = '反向模式：输入你想说的话，翻译成职场体\n\n示例：\n"我想辞职"\n"领导你安排的不合理"\n"这不是我的问题"';
+                }
+            });
+        });
+        
+        // 初始化表单显示
+        switchToolForm('chat');
+    </script>
+</body>
+</html>
